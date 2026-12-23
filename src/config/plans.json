@@ -1,0 +1,36 @@
+{
+  "discordUrl": "https://discord.gg/zeus-v1-competitive",
+  "discordLabel": "Contattami su Discord",
+  "plans": [
+    {
+      "id": "free",
+      "name": "FREE",
+      "tagline": "Base e sicuro, per sempre",
+      "coverageLabel": "~15% dei tweak (solo Sicuri)",
+      "pricing": [
+        { "durationLabel": "Per sempre", "days": null, "priceEur": 0 }
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "PRO",
+      "tagline": "Ottimizzazione competitiva completa",
+      "coverageLabel": "~60% dei tweak (Free + Pro)",
+      "pricing": [
+        { "durationLabel": "7 giorni", "days": 7, "priceEur": 2 },
+        { "durationLabel": "1 mese", "days": 30, "priceEur": 5 },
+        { "durationLabel": "1 anno", "days": 365, "priceEur": 25 }
+      ]
+    },
+    {
+      "id": "admin",
+      "name": "ADMIN",
+      "tagline": "Accesso totale + Tweak Estremi",
+      "coverageLabel": "100% dei tweak (inclusi Rischiosi)",
+      "pricing": [
+        { "durationLabel": "1 mese", "days": 30, "priceEur": 8 },
+        { "durationLabel": "1 anno", "days": 365, "priceEur": 40 }
+      ]
+    }
+  ]
+}

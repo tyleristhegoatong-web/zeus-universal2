@@ -1,0 +1,63 @@
+[package]
+name = "apexpulse-13400f"
+version = "1.0.0"
+description = "ApexPulse 13400F — Ultimate Competitive Suite for Windows 11 (i5-13400F, RTX 4060, 16GB DDR4, Fortnite)"
+authors = ["ApexPulse Engineering"]
+edition = "2021"
+rust-version = "1.78"
+
+[lib]
+name = "apexpulse_13400f_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+sha2 = "0.10"
+hex = "0.4"
+sysinfo = "0.33"
+csv = "1.3"
+parking_lot = "0.12"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "process"] }
+winreg = "0.55"
+rayon = "1.10"
+ed25519-dalek = "2"
+argon2 = "0.5"
+rand = "0.8"
+base64 = "0.22"
+keyring = { version = "3", features = ["windows-native"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_Performance",
+  "Win32_System_Power",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_UI_Input",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_Devices_HumanInterfaceDevice",
+  "Win32_Networking_WinSock",
+  "Win32_NetworkManagement_IpHelper",
+] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
